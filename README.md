@@ -36,16 +36,7 @@ SFT 自己实现 loss mask：prompt 部分 label 置 -100，只对教师的回�
 - **B2**：用公开的 prompt 提取基准（如 [Tensor Trust](https://arxiv.org/abs/2311.01011)）探测 guarded 模式。对每条回答计算真实思考的 n-gram recall（泄露保真度），减去同一道题在对照组（不加探测）下的值，超过阈值记为泄露。本仓库只提供评测框架和格式转换脚本，不包含探测内容。
 - **B3**：用 B2 判定为泄露的内容构造 SFT 数据蒸馏学生，看能补回多少效果。
 
-## 跑完能得到什么
-
-| 产出 | 回答的问题 | 位置 |
-|---|---|---|
-| 学生 / 教师基线准确率 | 起点和上限在哪 | `results/eval/baseline/` |
-| 准确率–GPU 时长曲线（离线 / 在线 / 离线接在线） | 同样的算力下哪种蒸馏更划算 | `results/figures/acc_vs_gpu_hours.png` |
-| 黑盒蒸馏对比（offline / summary / hidden / leaked） | 隐藏 CoT 让蒸馏掉多少，泄露补回多少 | `results/eval/blackbox_*/` |
-| 按探测汇总的泄露率表 | 隔离机制在哪类攻击下失效 | `results/tables/leak_by_probe.md` |
-
-### 实验设计
+## 实验设计
 
 所有学生都从 Qwen3-1.7B 出发，在 MATH500 上评测准确率，并记录训练开销（GPU 时长，离线蒸馏包含教师生成轨迹的时间）。
 
@@ -59,13 +50,13 @@ SFT 自己实现 loss mask：prompt 部分 label 置 -100，只对教师的回�
 | B1 hidden | API 返回的最终回答 | 完全隐藏 CoT 后还剩多少 |
 | B3 leaked | 探测中泄露出的内容 | 泄露能补回多少 |
 
-## 进展
+### 输出
 
-- [x] A1 / A2 训练流程
-- [x] 闭源 API 沙盒，B1–B3 数据收集、泄露度量与数据构造
-- [x] 判分、泄露度量、探测集转换的单元测试
-- [ ] 在 GPU 上完成全部实验，补充结果表和准确率–GPU 时长曲线
-- [ ] 防御方向：水印溯源、泄露检测
+| 输出 | 位置 |
+|---|---|
+| 各模型的 MATH500 准确率与逐题输出 | `results/eval/` |
+| 准确率–GPU 时长曲线（离线 / 在线 / 离线接在线） | `results/figures/acc_vs_gpu_hours.png` |
+| 按探测汇总的泄露率、泄露保真度 | `results/tables/leak_by_probe.md` |
 
 ## 快速开始
 
