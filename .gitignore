@@ -1,0 +1,17 @@
+# Data & checkpoints
+data/**
+!data/**/.gitkeep
+checkpoints/
+outputs/
+wandb/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+.DS_Store
+
+# 本地规划文档
+ROADMAP.md

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="960" height="440" fill="#ffffff"/>
+
+  <!-- 数据 -->
+  <rect x="20" y="60" width="130" height="336" rx="10" fill="#f5f5f5" stroke="#888"/>
+  <text x="85" y="214" text-anchor="middle" font-size="15" font-weight="600" fill="#222">训练题</text>
+  <text x="85" y="238" text-anchor="middle" font-size="12" fill="#555">GSM8K + MATH</text>
+
+  <!-- 行标签 -->
+  <text x="190" y="50" font-size="13" font-weight="600" fill="#4c6fbf">A1 离线蒸馏</text>
+  <text x="190" y="190" font-size="13" font-weight="600" fill="#3e8e5a">A2 在线蒸馏</text>
+  <text x="190" y="330" font-size="13" font-weight="600" fill="#c77a2e">B 黑盒蒸馏与信息隔离测试</text>
+
+  <!-- A1 -->
+  <g fill="#eef4ff" stroke="#4c6fbf">
+    <rect x="190" y="60" width="180" height="56" rx="8"/>
+    <rect x="400" y="60" width="180" height="56" rx="8"/>
+    <rect x="610" y="60" width="180" height="56" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="280" y="84" font-size="14">教师生成轨迹</text>
+    <text x="280" y="104" font-size="11" fill="#555">Qwen3-8B · vLLM · 每题 4 条</text>
+    <text x="490" y="84" font-size="14">过滤</text>
+    <text x="490" y="104" font-size="11" fill="#555">答案正确 · 长度 ≤ 4096</text>
+    <text x="700" y="84" font-size="14">SFT 学生</text>
+    <text x="700" y="104" font-size="11" fill="#555">Qwen3-1.7B · 只对回答算 loss</text>
+  </g>
+
+  <!-- A2 -->
+  <g fill="#eef8f1" stroke="#3e8e5a">
+    <rect x="190" y="200" width="180" height="56" rx="8"/>
+    <rect x="400" y="200" width="180" height="56" rx="8"/>
+    <rect x="610" y="200" width="180" height="56" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="280" y="224" font-size="14">学生自己采样</text>
+    <text x="280" y="244" font-size="11" fill="#555">temperature = 1</text>
+    <text x="490" y="224" font-size="14">教师逐 token 打分</text>
+    <text x="490" y="244" font-size="11" fill="#555">log p_t(x_t)</text>
+    <text x="700" y="224" font-size="14">reverse KL 更新学生</text>
+    <text x="700" y="244" font-size="11" fill="#555">策略梯度</text>
+  </g>
+  <path d="M700,256 V282 H280 V258" fill="none" stroke="#3e8e5a" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="490" y="298" text-anchor="middle" font-size="11" fill="#3e8e5a">每一步重复</text>
+
+  <!-- B -->
+  <g fill="#fff4e8" stroke="#c77a2e">
+    <rect x="190" y="340" width="180" height="56" rx="8"/>
+    <rect x="400" y="340" width="180" height="56" rx="8"/>
+    <rect x="610" y="340" width="180" height="56" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="280" y="364" font-size="14">闭源 API 沙盒</text>
+    <text x="280" y="384" font-size="11" fill="#555">hidden · summary · guarded</text>
+    <text x="490" y="364" font-size="14">收集可见输出 / 探测</text>
+    <text x="490" y="384" font-size="11" fill="#555">B1 收集 · B2 泄露分析</text>
+    <text x="700" y="364" font-size="14">黑盒数据蒸馏学生</text>
+    <text x="700" y="384" font-size="11" fill="#555">B1 隐藏 / 摘要 · B3 泄露</text>
+  </g>
+
+  <!-- 评测 -->
+  <rect x="820" y="60" width="120" height="336" rx="10" fill="#f5f5f5" stroke="#888"/>
+  <text x="880" y="200" text-anchor="middle" font-size="15" font-weight="600" fill="#222">MATH500</text>
+  <text x="880" y="222" text-anchor="middle" font-size="15" font-weight="600" fill="#222">评测</text>
+  <text x="880" y="252" text-anchor="middle" font-size="11" fill="#555">准确率–GPU 时长</text>
+  <text x="880" y="270" text-anchor="middle" font-size="11" fill="#555">黑盒蒸馏对比</text>
+  <text x="880" y="288" text-anchor="middle" font-size="11" fill="#555">泄露率表</text>
+
+  <!-- 箭头 -->
+  <g stroke="#555" fill="none" marker-end="url(#arr)">
+    <line x1="150" y1="88" x2="188" y2="88"/>
+    <line x1="150" y1="228" x2="188" y2="228"/>
+    <line x1="150" y1="368" x2="188" y2="368"/>
+    <line x1="370" y1="88" x2="398" y2="88"/>
+    <line x1="580" y1="88" x2="608" y2="88"/>
+    <line x1="370" y1="228" x2="398" y2="228"/>
+    <line x1="580" y1="228" x2="608" y2="228"/>
+    <line x1="370" y1="368" x2="398" y2="368"/>
+    <line x1="580" y1="368" x2="608" y2="368"/>
+    <line x1="790" y1="88" x2="818" y2="88"/>
+    <line x1="790" y1="228" x2="818" y2="228"/>
+    <line x1="790" y1="368" x2="818" y2="368"/>
+  </g>
+  <!-- 离线接在线 -->
+  <path d="M760,116 V170 H330 V198" fill="none" stroke="#4c6fbf" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="545" y="164" text-anchor="middle" font-size="11" fill="#4c6fbf">离线接在线：SFT 结果作为在线蒸馏起点</text>
+</svg>

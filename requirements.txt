@@ -1,0 +1,8 @@
+torch
+transformers>=4.56
+vllm
+datasets
+fastapi
+uvicorn
+httpx
+matplotlib

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" fill="#ffffff"/>
+  <text x="30" y="40" font-size="15" font-weight="600" fill="#222">在线蒸馏的一步（src/distill_online/train.py）</text>
+
+  <g fill="#eef8f1" stroke="#3e8e5a">
+    <rect x="30" y="70" width="200" height="90" rx="8"/>
+    <rect x="270" y="70" width="200" height="90" rx="8"/>
+    <rect x="510" y="70" width="200" height="90" rx="8"/>
+    <rect x="750" y="70" width="180" height="90" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#222">
+    <text x="130" y="100" font-size="14" font-weight="600">① 学生采样</text>
+    <text x="130" y="124" font-size="12" fill="#555">generate，无梯度</text>
+    <text x="130" y="144" font-size="12" fill="#555">得到 token x_1 … x_L</text>
+
+    <text x="370" y="100" font-size="14" font-weight="600">② 学生前向</text>
+    <text x="370" y="124" font-size="12" fill="#555">log p_s(x_t)</text>
+    <text x="370" y="144" font-size="12" fill="#555">带梯度</text>
+
+    <text x="610" y="100" font-size="14" font-weight="600">③ 教师前向</text>
+    <text x="610" y="124" font-size="12" fill="#555">log p_t(x_t)</text>
+    <text x="610" y="144" font-size="12" fill="#555">无梯度</text>
+
+    <text x="840" y="100" font-size="14" font-weight="600">④ 更新学生</text>
+    <text x="840" y="124" font-size="12" fill="#555">A_t = log p_t − log p_s</text>
+    <text x="840" y="144" font-size="12" fill="#555">loss = −A_t · log p_s</text>
+  </g>
+  <g stroke="#555" fill="none" marker-end="url(#arr)">
+    <line x1="230" y1="115" x2="268" y2="115"/>
+    <line x1="470" y1="115" x2="508" y2="115"/>
+    <line x1="710" y1="115" x2="748" y2="115"/>
+  </g>
+  <path d="M840,160 V196 H130 V162" fill="none" stroke="#3e8e5a" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="485" y="214" text-anchor="middle" font-size="12" fill="#3e8e5a">下一批题目</text>
+
+  <!-- 对比 -->
+  <rect x="30" y="250" width="440" height="120" rx="8" fill="#eef4ff" stroke="#4c6fbf"/>
+  <text x="50" y="280" font-size="14" font-weight="600" fill="#222">离线 SFT</text>
+  <text x="50" y="306" font-size="12" fill="#444">在教师的样本上学：最小化 forward KL(p_t ‖ p_s)</text>
+  <text x="50" y="328" font-size="12" fill="#444">学生要覆盖教师所有可能的输出</text>
+  <text x="50" y="350" font-size="12" fill="#444">推理时走到教师没走过的地方就不会了</text>
+
+  <rect x="490" y="250" width="440" height="120" rx="8" fill="#eef8f1" stroke="#3e8e5a"/>
+  <text x="510" y="280" font-size="14" font-weight="600" fill="#222">在线蒸馏</text>
+  <text x="510" y="306" font-size="12" fill="#444">在学生自己的样本上学：最小化 reverse KL(p_s ‖ p_t)</text>
+  <text x="510" y="328" font-size="12" fill="#444">训练分布 = 推理分布</text>
+  <text x="510" y="350" font-size="12" fill="#444">只需覆盖教师的高概率区域，适合容量小的学生</text>
+</svg>
